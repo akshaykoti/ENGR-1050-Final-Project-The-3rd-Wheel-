@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Third Wheel: Overview</title>
-  <meta name="theme-color" content="#0d2427">
+  <meta name="theme-color" content="#14171c">
   <link rel="icon" href="media/gear.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -54,6 +54,65 @@
       </div>
 
       <img src="media/overview.jpg" alt="The radar device in a cardboard housing, connected by USB cable to a laptop showing the radar display" width="1193" height="1400" fetchpriority="high" decoding="async">
+    </section>
+
+    <!-- ============ DATA FLOW: how the parts pass information to each other ============ -->
+    <section class="flow" aria-label="How the parts pass information to each other">
+      <div class="flow-sources">
+        <div class="node">
+          <span class="node-title">HC-SR04 sensor</span>
+          <span class="node-sub">Measures the distance</span>
+        </div>
+        <div class="node">
+          <span class="node-title">SG90 servo motor</span>
+          <span class="node-sub">Turns the sensor about 180 degrees</span>
+        </div>
+      </div>
+
+      <svg class="wires" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 25 C32 25, 32 50, 64 50"/>
+        <path d="M0 75 C32 75, 32 50, 64 50"/>
+      </svg>
+
+      <div class="node">
+        <span class="node-title">Arduino Uno</span>
+        <span class="node-sub">Controls the servo and sends the data to the computer over USB</span>
+      </div>
+
+      <svg class="wires" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 L64 50"/>
+      </svg>
+
+      <div class="record">
+        <div class="record-head">
+          <div>
+            <span class="record-title">Radar display</span>
+            <span class="record-sub">Python program, live on the laptop</span>
+          </div>
+          <span class="record-tag">Demo frame</span>
+        </div>
+        <div class="record-row">
+          <div>
+            <span class="record-title">Angle</span>
+            <span class="record-sub">Where the sensor points</span>
+          </div>
+          <span class="record-value">129 degrees</span>
+        </div>
+        <div class="record-row">
+          <div>
+            <span class="record-title">Distance</span>
+            <span class="record-sub">How far the object is</span>
+          </div>
+          <span class="record-value">15 cm</span>
+        </div>
+        <div class="record-row">
+          <div>
+            <span class="record-title">Message</span>
+            <span class="record-sub">Sent by the Arduino</span>
+          </div>
+          <span class="record-value">129,15.</span>
+        </div>
+      </div>
     </section>
 
     <!-- ============ PROJECT OVERVIEW (two bullets) ============ -->

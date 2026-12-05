@@ -3,47 +3,42 @@
    Every page links to this one file, so change colours
    and fonts here and the whole site updates.
 
-   Look: a pale card floating over deep sonar water.
-   The colours come from the project itself: the green of
-   the radar sweep, the dark of the display, and the blue-grey
-   of the board. Green is used sparingly, only to mark where
-   you are and what you can click.
+   Look: a dark instrument-panel page. A sticky top bar, a faint
+   dot grid, hairline-bordered panels, small mono labels, and one
+   steel-blue accent. Photos and code are the bright things on
+   the page; everything else stays quiet.
    ===================================================== */
 
 /* ---------- Colours, type and sizes, defined once ---------- */
 :root {
-  --water: #0d2427;       /* page background, deep sonar water */
-  --water-2: #14383b;     /* lighter water toward the bottom */
-  --card: #eef3f1;        /* the big light card */
-  --surface: #ffffff;     /* boxes inside the card */
-  --ink: #12201f;         /* main text */
-  --muted: #4a5c59;       /* secondary text (6.3:1 on the card) */
-  --line: #d3dedb;        /* thin borders and dividers */
-  --hover: #e1ebe8;       /* hover background */
-  --sweep: #1f9b57;       /* radar green for strokes: active tab, markers */
-  --sweep-ink: #14683c;   /* darker green for text and focus (6:1 on white) */
-  --code-bg: #0f2326;     /* code blocks, same family as the page background */
-  --code-ink: #dbe8e4;
+  --bg: #0b0d12;          /* page background */
+  --bar: #14171c;         /* sticky top bar */
+  --surface: #11141a;     /* panels: cards, sidebar, components */
+  --surface-2: #171b22;   /* hover and raised areas */
+  --line: #242932;        /* hairline borders and dividers */
+  --line-strong: #343a45; /* borders on controls */
+  --ink: #f1f3f6;         /* main text */
+  --muted: #a3abb6;       /* secondary text (8:1 on the page) */
+  --dim: #8b939f;         /* small labels (6:1 on panels) */
+  --steel: #9fb6c2;       /* the one accent: active tab, markers, focus */
+  --steel-deep: #6f8c9b;  /* wires and quiet strokes */
+  --code-bg: #080a0e;
+  --code-ink: #d6dde6;
 
-  /* Corner radii step down as boxes nest: shell > box > photo > code */
-  --r-shell: 28px;
-  --r-box: 20px;
-  --r-photo: 14px;
+  /* Corner radii step down as boxes nest: panel > photo/code > control */
+  --r-box: 14px;
+  --r-photo: 10px;
   --r-small: 8px;
 
-  /* Layered shadows for photos, so they sit on the card without a border */
-  --lift: 0 1px 1px rgba(0, 0, 0, 0.05),
-          0 6px 12px -4px rgba(0, 0, 0, 0.10),
-          0 18px 32px -14px rgba(0, 0, 0, 0.18);
-
-  /* Headings use Bricolage Grotesque, text uses Hanken Grotesk.
+  /* IBM Plex Sans for text, IBM Plex Mono for small labels and code.
      Both load from Google Fonts in each page's <head>. If they don't
      load, the browser falls back to the next font in the list. */
-  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI",
-                  system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font: "Hanken Grotesk", "Segoe UI Variable", "Segoe UI",
-          system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --font: "IBM Plex Sans", "Segoe UI Variable", "Segoe UI", system-ui,
+          -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+  --nav-h: 72px;
+  --wrap: 1200px;
 }
 
 /* ---------- Basic page setup ---------- */
@@ -53,53 +48,53 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--nav-h) + 1.5rem);   /* keeps jump links clear of the sticky bar */
   -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
 }
 
-/* Deep water behind the card, with faint range rings rising from the bottom */
+/* Dark page with a faint dot grid */
 body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.3px);
+  background-size: 26px 26px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background:
-    repeating-radial-gradient(circle at 50% 112%, transparent 0 150px, rgba(255, 255, 255, 0.055) 150px 152px),
-    linear-gradient(to bottom, var(--water) 0%, var(--water-2) 100%);
-  background-attachment: fixed;
 }
 
 ::selection {
-  background: #bfe6d0;
-  color: var(--ink);
+  background: rgba(159, 182, 194, 0.35);
+  color: #fff;
 }
 
 h1, h2, h3, h4 {
   margin: 0 0 0.75rem;
-  line-height: 1.1;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
 h2 {
-  font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: 1.2rem;
-  font-weight: 650;
-  letter-spacing: -0.005em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 p {
   margin: 0 0 1rem;
   max-width: 65ch;
+  color: var(--muted);
   text-wrap: pretty;
 }
 
@@ -111,57 +106,64 @@ a {
 a:focus-visible,
 summary:focus-visible,
 pre:focus-visible {
-  outline: 3px solid var(--sweep-ink);
+  outline: 2px solid var(--steel);
   outline-offset: 3px;
 }
 
-/* ---------- The big rounded card that holds everything ---------- */
-/* Faint range rings sit in the top-right corner behind the headline photo
-   and fade out well before the content below. */
+/* ---------- Page width ---------- */
+/* The shell is full width so the top bar can stretch edge to edge.
+   The content inside it sits in a centred column. */
 .shell {
-  width: min(1400px, calc(100% - 2rem));
-  margin: 2rem auto;
-  padding: 0 clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
-  background:
-    linear-gradient(to bottom, rgba(238, 243, 241, 0) 0, var(--card) 680px),
-    repeating-radial-gradient(circle at 92% 0, transparent 0 86px, rgba(20, 104, 60, 0.13) 86px 87px),
-    var(--card);
-  border-radius: var(--r-shell);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4),
-              0 40px 90px -30px rgba(0, 0, 0, 0.7);
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
-/* ---------- Navigation bar ---------- */
-/* Gear + name on the left, then the tabs right after it */
+.page,
+.layout,
+.footer {
+  width: min(var(--wrap), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* ---------- Navigation bar (sticky) ---------- */
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   flex-wrap: wrap;       /* on narrow screens the tabs drop below the name */
-  gap: 0.25rem 2.5rem;
-  padding: 1.25rem 0;
+  gap: 0 2.5rem;
+  min-height: var(--nav-h);
+  padding: 0.25rem max(1.25rem, calc((100% - var(--wrap)) / 2));
+  background: rgba(20, 23, 28, 0.92);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   min-height: 44px;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 650;
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
 }
 
 .brand img {
-  width: 2rem;
-  height: 2rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  filter: invert(1);      /* the gear icon is black, so flip it to white on the dark bar */
 }
 
 .nav-links {
   display: flex;
-  gap: 1.75rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -170,59 +172,65 @@ pre:focus-visible {
 .nav-links a {
   display: flex;
   align-items: center;
-  min-height: 44px;                    /* comfortable tap target */
-  border-bottom: 3px solid transparent;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: var(--r-small);
   color: var(--muted);
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 450;
   text-decoration: none;
-  transition-property: color, border-color;
+  transition-property: color, background-color;
   transition-duration: 0.15s;
   transition-timing-function: ease-out;
 }
 
 .nav-links a:hover {
   color: var(--ink);
-  border-color: var(--line);
+  background: var(--surface-2);
 }
 
-/* The page you are currently on: dark text with a green underline */
+/* The page you are currently on: white text with a steel underline */
 .nav-links a[aria-current="page"] {
   color: var(--ink);
-  font-weight: 650;
-  border-color: var(--sweep);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--steel);
+  border-radius: var(--r-small) var(--r-small) 0 0;
 }
 
 /* ---------- Big page headline: bold first line, light second line ---------- */
 .headline {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
   letter-spacing: -0.035em;
-  line-height: 1;
-  margin-bottom: 1.5rem;
+  line-height: 1.04;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 1.5rem;
 }
 
 .headline strong {
   display: block;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .headline span {
   display: block;
   font-weight: 300;
-  letter-spacing: -0.03em;
+  color: var(--muted);
 }
 
 /* ---------- Home page hero ---------- */
 .hero {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: end;
-  padding: 1.5rem 0 3rem;
+  padding: clamp(1rem, 4vw, 3rem) 0 3.5rem;
+}
+
+.hero .headline {
+  margin-top: 0;
 }
 
 @media (min-width: 800px) {
-  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; }
 }
 
 /* ---------- Team names under the project name ---------- */
@@ -233,12 +241,12 @@ pre:focus-visible {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--ink);
 }
 
-/* ---------- White card (used for the two summary bullets and the demo text) ---------- */
+/* ---------- Panel (used for the two summary bullets and the demo text) ---------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -259,6 +267,7 @@ pre:focus-visible {
 .bullets {
   margin: 0;
   padding-left: 1.25rem;
+  color: var(--muted);
 }
 
 .bullets li {
@@ -269,7 +278,7 @@ pre:focus-visible {
 }
 
 .bullets li::marker {
-  color: var(--sweep);
+  color: var(--steel);
 }
 
 .bullets li:last-child {
@@ -283,16 +292,16 @@ pre:focus-visible {
   justify-content: center;
   min-height: 300px;
   margin: 0 0 1.5rem;
-  border: 2px dashed #bccac6;
+  border: 1px dashed var(--line-strong);
   border-radius: var(--r-photo);
-  color: var(--muted);
+  color: var(--dim);
   text-align: center;
   padding: 1rem;
 }
 
 /* ---------- Photos and videos ---------- */
-/* One outline, one shadow, one radius, so every picture on the site matches.
-   The outline is pure black at 10%, so it reads as depth, not a coloured edge. */
+/* One outline and one radius, so every picture on the site matches.
+   On a dark page the outline is pure white at 10%, which reads as an edge, not a colour. */
 .page img,
 .page video,
 figure img {
@@ -300,9 +309,8 @@ figure img {
   max-width: 100%;
   height: auto;
   border-radius: var(--r-photo);
-  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline: 1px solid rgba(255, 255, 255, 0.12);
   outline-offset: -1px;
-  box-shadow: var(--lift);
 }
 
 .page img,
@@ -324,19 +332,21 @@ figure img {
   margin-bottom: 0.75rem;
 }
 
+/* Captions are small mono labels, like the labels under each card on the dark panels */
 figcaption {
   flex: 1;                   /* fills the space under the photo, so every caption in a row has the same area */
   display: flex;
   align-items: center;       /* centers the text up and down in that area */
   justify-content: center;   /* centers the text left and right */
   text-align: center;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.45;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
-/* Photo rows are centered in the card. If a row has fewer photos than
+/* Photo rows are centered in the panel. If a row has fewer photos than
    fit across, they sit in the middle instead of piling up on the left. */
 .photo-row {
   display: flex;
@@ -374,8 +384,8 @@ figcaption {
 }
 
 .photo-row.natural figcaption {
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 figure a {
@@ -436,18 +446,18 @@ figure a:focus-visible {
 @media (min-width: 800px) {
   .sidebar {
     position: sticky;      /* sidebar follows you as you scroll */
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
+    top: calc(var(--nav-h) + 1.25rem);
+    max-height: calc(100vh - var(--nav-h) - 2.5rem);
     overflow-y: auto;      /* stays reachable when every dropdown is open */
   }
 }
 
 .sidebar-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
   padding: 0.5rem 0.75rem;
   margin: 0;
+  color: var(--ink);
 }
 
 /* Each component is a dropdown made with <details> (no JavaScript needed) */
@@ -460,7 +470,7 @@ figure a:focus-visible {
   list-style: none;      /* hides the default triangle */
   min-height: 44px;
   padding: 0.6rem 0.75rem;
-  font-weight: 600;
+  font-weight: 550;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -473,7 +483,7 @@ figure a:focus-visible {
 }
 
 .sidebar summary:hover {
-  background: var(--hover);
+  background: var(--surface-2);
 }
 
 /* Little arrow that flips when the dropdown is open */
@@ -483,8 +493,8 @@ figure a:focus-visible {
   width: 0.55rem;
   height: 0.55rem;
   margin-top: -0.2rem;   /* the rotated box looks low, so nudge it up to centre it */
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
+  border-right: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
   transform: rotate(45deg);
   transition: transform 0.2s ease-out;
 }
@@ -498,7 +508,7 @@ figure a:focus-visible {
   list-style: none;
   margin: 0 0 0.5rem 0.75rem;
   padding: 0 0 0 0.75rem;
-  border-left: 2px solid var(--sweep);
+  border-left: 1px solid var(--steel-deep);
 }
 
 .sidebar ul a {
@@ -507,6 +517,7 @@ figure a:focus-visible {
   min-height: 40px;
   padding: 0.3rem 0.6rem;
   color: var(--muted);
+  font-size: 0.95rem;
   text-decoration: none;
   border-radius: 6px;
   transition-property: color, background-color;
@@ -516,10 +527,10 @@ figure a:focus-visible {
 
 .sidebar ul a:hover {
   color: var(--ink);
-  background: var(--hover);
+  background: var(--surface-2);
 }
 
-/* ---------- Component cards ---------- */
+/* ---------- Component panels ---------- */
 .component {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -537,13 +548,13 @@ figure a:focus-visible {
 
 .component h3 {
   margin-top: 1.75rem;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
 }
 
 /* ---------- Code blocks ---------- */
 .component h4 {
   font-size: 1.05rem;
-  font-weight: 650;
+  font-weight: 600;
   margin: 1.75rem 0 0.4rem;
 }
 
@@ -552,10 +563,11 @@ pre {
   padding: 1rem 1.25rem;
   background: var(--code-bg);
   color: var(--code-ink);
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-photo);
   overflow-x: auto;          /* long lines scroll sideways inside the box */
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  line-height: 1.65;
   tab-size: 4;
 }
 
@@ -563,7 +575,7 @@ code {
   font-family: var(--font-mono);
 }
 
-/* The "show full code" dropdown inside the page (not the sidebar) */
+/* The "show full code" dropdown inside the page (not the sidebar), styled as an outline button */
 .fullcode summary {
   cursor: pointer;
   list-style: none;
@@ -573,10 +585,10 @@ code {
   min-height: 48px;
   margin-bottom: 0.75rem;
   padding: 0.5rem 1rem;
-  font-weight: 650;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  font-weight: 550;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-small);
   transition: background-color 0.15s ease-out;
 }
 
@@ -585,7 +597,7 @@ code {
 }
 
 .fullcode summary:hover {
-  background: var(--hover);
+  background: var(--surface-2);
 }
 
 .fullcode summary::after {
@@ -594,8 +606,8 @@ code {
   width: 0.55rem;
   height: 0.55rem;
   margin-top: -0.2rem;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
+  border-right: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
   transform: rotate(45deg);
   transition: transform 0.2s ease-out;
 }
@@ -605,25 +617,166 @@ code {
   margin-top: 0.2rem;
 }
 
+/* ---------- Data flow (overview page) ---------- */
+/* Source parts on the left feed into the Arduino, which feeds the radar display.
+   Wires converge on the next box, like the source cards feeding the record on the dark panels. */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1.2fr);
+  align-items: center;
+  margin: 0 0 2.5rem;
+}
+
+.flow-sources {
+  display: grid;
+  grid-template-rows: 1fr 1fr;     /* each source sits at the centre of its half, so the wires meet them */
+  gap: 1rem;
+}
+
+.node {
+  align-self: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  padding: 0.8rem 1rem;
+}
+
+.node-title,
+.node-sub {
+  display: block;
+}
+
+.node-title {
+  font-size: 0.98rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.node-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.wires {
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wires path {
+  fill: none;
+  stroke: var(--steel-deep);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;   /* keeps the line thin however wide the gap is */
+}
+
+.record {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-box);
+  overflow: hidden;
+}
+
+.record-head,
+.record-row,
+.record-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.record-head {
+  align-items: flex-start;
+}
+
+.record-row,
+.record-foot {
+  border-top: 1px solid var(--line);
+}
+
+.record-title {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.record-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+
+.record-tag {
+  flex: none;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.record-value {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-foot {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* On narrow screens the flow stacks, and each wire becomes a short vertical line */
+@media (max-width: 799px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-sources {
+    grid-template-rows: none;
+  }
+
+  .wires {
+    width: 2px;
+    height: 28px;
+    margin-inline: auto;
+    background: var(--steel-deep);
+  }
+
+  .wires path {
+    display: none;
+  }
+}
+
 /* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--dim);
   text-align: center;
-  padding-top: 1.5rem;
+  padding: 1.5rem 0 2rem;
   margin-top: 2rem;
-  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
 }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 599px) {
-  .shell {
-    width: calc(100% - 1rem);
-    margin: 0.5rem auto;
+  .nav {
+    padding-bottom: 0.5rem;
   }
 
   .nav-links {
-    gap: 1.25rem;
+    margin-left: -0.85rem;     /* lines the first tab's text up with the logo */
   }
 
   .card {
