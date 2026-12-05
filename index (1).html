@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Third Wheel: Overview</title>
+  <meta name="theme-color" content="#14171c">
+  <link rel="icon" href="media/gear.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Everything sits inside one big rounded card -->
+<div class="shell">
+
+  <!-- ============ NAV BAR (copy this block onto every page) ============ -->
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="media/gear.svg" alt="">
+      The Third Wheel
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <!-- aria-current="page" marks the page you are on. Move it when you copy this block. -->
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="demo.html">Final Demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div>
+        <!-- Bold first line, light second line -->
+        <h1 class="headline">
+          <strong>The Third Wheel</strong>
+          <span>Ultrasonic Radar System</span>
+        </h1>
+
+        <!-- Team members, listed under the project name -->
+        <ul class="names">
+          <li>Akshay Kotibhaskar</li>
+          <li>Saif Fanous</li>
+          <li>Clara Zach</li>
+        </ul>
+
+        <p>Our project is an ultrasonic radar system that detects nearby objects and measures their distances in real time. Using an Arduino Uno, an ultrasonic sensor, and a servo motor, the system scans its surroundings by rotating the sensor from side to side. The measurements are then sent to a computer, where a radar-style display visualizes the locations and distances of detected objects.</p>
+      </div>
+
+      <img src="media/overview.jpg" alt="The radar device in a cardboard housing, connected by USB cable to a laptop showing the radar display" width="1193" height="1400" fetchpriority="high" decoding="async">
+    </section>
+
+    <!-- ============ DATA FLOW: how the parts pass information to each other ============ -->
+    <section class="flow" aria-label="How the parts pass information to each other">
+
+      <div class="flow-card flow-sensor">
+        <span class="flow-title">HC-SR04 sensor</span>
+        <span class="flow-text">Measures how far away an object is and sends the distance to the Arduino.</span>
+      </div>
+
+      <div class="flow-card flow-servo">
+        <span class="flow-title">SG90 servo motor</span>
+        <span class="flow-text">Turns the sensor about 180 degrees, as told by the Arduino.</span>
+      </div>
+
+      <div class="flow-card flow-arduino">
+        <span class="flow-title">Arduino Uno</span>
+        <span class="flow-text">Reads the sensor, controls the servo, and sends each reading to the laptop over USB.</span>
+      </div>
+
+      <div class="flow-card flow-python">
+        <span class="flow-title">Python radar display</span>
+        <span class="flow-text">Reads each angle and distance on the laptop and draws it live on the radar.</span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-1" aria-hidden="true">
+        <span class="flow-label">distance</span>
+        <span class="flow-line"></span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-2 flow-arrow-left" aria-hidden="true">
+        <span class="flow-label">angle</span>
+        <span class="flow-line"></span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-3" aria-hidden="true">
+        <span class="flow-label">angle, distance</span>
+        <span class="flow-line"></span>
+        <span class="flow-label flow-label-sub">over USB</span>
+      </div>
+
+    </section>
+
+    <!-- ============ PROJECT OVERVIEW (two bullets) ============ -->
+    <section class="card">
+      <h2>Project Overview</h2>
+      <ul class="bullets">
+        <li>Build a functioning radar system that can detect objects, measure their distances, and display the results visually using an Arduino, ultrasonic sensor, and servo motor.</li>
+        <li>Integrated the three components to create a rotating radar system capable of scanning its surroundings and displaying distance measurements in real time.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">The Third Wheel</footer>
+
+</div>
+
+</body>
+</html>
