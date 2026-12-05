@@ -236,6 +236,8 @@ summary:focus-visible {
 /* ---------- Photos with captions ---------- */
 figure {
   margin: 0 0 1.5rem;
+  display: flex;             /* stack photo, then caption */
+  flex-direction: column;
 }
 
 figure img {
@@ -246,6 +248,11 @@ figure img {
 }
 
 figcaption {
+  flex: 1;                   /* fills the space under the photo, so every caption in a row has the same area */
+  display: flex;
+  align-items: center;       /* centers the text up and down in that area */
+  justify-content: center;   /* centers the text left and right */
+  text-align: center;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -306,11 +313,11 @@ figure a {
   display: grid;
   gap: 2rem;
   grid-template-columns: 1fr;
-  align-items: start;
+  align-items: center;       /* text cards sit in the middle of the video's height */
 }
 
 @media (min-width: 800px) {
-  .demo { grid-template-columns: 340px minmax(0, 1fr); }
+  .demo { grid-template-columns: 340px minmax(0, 760px); justify-content: center; gap: 2.5rem; }
 }
 
 .demo video {
