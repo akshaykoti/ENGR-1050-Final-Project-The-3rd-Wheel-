@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Third Wheel: Final Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ NAV BAR (same as the other pages, only aria-current moves) ============ -->
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="media/gear.svg" alt="">
+      The Third Wheel
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="demo.html" aria-current="page">Final Demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <h1 class="headline">
+      <strong>Final Demo</strong>
+      <span>The Radar in Action</span>
+    </h1>
+
+    <!-- Video on the left, text on the right (stacks on phones) -->
+    <div class="demo">
+
+      <!-- The video file lives in the media folder -->
+      <video src="media/final-demo.mp4" controls playsinline preload="metadata"></video>
+
+      <div>
+        <section class="card">
+          <h2>How It Works</h2>
+          <p>Our final project combines all three components into a functioning ultrasonic radar system. The Arduino controls the servo motor, which rotates the ultrasonic sensor across an approximately 180-degree range. As the sensor moves, it continuously measures the distances to nearby objects and sends the data to a computer. A Python program processes these measurements and displays them on a live radar interface, showing detected objects based on their distance and angle.</p>
+        </section>
+
+        <section class="card">
+          <h2>What the Demo Shows</h2>
+          <p>The video shows the completed radar system scanning its surroundings and detecting objects placed at different positions. As objects are moved closer, farther away, or to different angles, the radar display updates to reflect their locations.</p>
+        </section>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">The Third Wheel</footer>
+
+</div>
+
+</body>
+</html>
