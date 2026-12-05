@@ -70,7 +70,7 @@ summary:focus-visible {
 
 /* ---------- The big rounded card that holds everything ---------- */
 .shell {
-  width: min(1150px, calc(100% - 2rem));
+  width: min(1400px, calc(100% - 2rem));
   margin: 2rem auto;
   padding: 0 clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
   background: var(--card);
@@ -161,7 +161,7 @@ summary:focus-visible {
 }
 
 @media (min-width: 800px) {
-  .hero { grid-template-columns: 1.1fr 1fr; }
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 }
 
 /* ---------- Team names under the project name ---------- */
@@ -250,26 +250,41 @@ figcaption {
   font-size: 0.95rem;
 }
 
-/* Two photos side by side (stack on phones) */
+/* Photo rows are centered in the card. If a row has fewer photos than
+   fit across, they sit in the middle instead of piling up on the left. */
 .photo-row {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
-  grid-template-columns: 1fr;
+}
+
+/* Normal photos: one per line on phones, two across on wider screens */
+.photo-row figure {
+  flex: 1 1 100%;
+  max-width: 460px;
 }
 
 @media (min-width: 600px) {
-  .photo-row { grid-template-columns: 1fr 1fr; }
+  .photo-row figure { flex: 0 1 calc(50% - 0.5rem); }
 }
 
 /* "In Action" frames: small thumbnails that keep their real shape.
    Click one on the real site to open it full size. */
-.photo-row.natural {
-  grid-template-columns: repeat(2, 1fr);   /* 2 across on phones */
-  gap: 0.75rem;
+.photo-row.natural figure {
+  flex: 0 1 calc(50% - 0.5rem);     /* 2 across on phones */
+  max-width: none;
 }
 
 .photo-row.natural img {
   aspect-ratio: auto;
+}
+
+/* Use on a row whose frames are different shapes, so every frame
+   gets the same height and the captions line up on one level */
+.photo-row.same img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .photo-row.natural figcaption {
@@ -282,8 +297,8 @@ figure a {
 }
 
 @media (min-width: 800px) {
-  .photo-row.natural { grid-template-columns: repeat(4, 1fr); }  /* 4 across */
-  .photo-row.three   { grid-template-columns: repeat(3, 1fr); }  /* 3 across when there are only 3 */
+  .photo-row.natural figure       { flex: 0 1 calc(25% - 0.75rem); }     /* 4 across */
+  .photo-row.natural.three figure { flex: 0 1 calc(33.333% - 0.67rem); } /* 3 across when there are only 3 */
 }
 
 /* ---------- Final demo: portrait video next to the text ---------- */
@@ -295,7 +310,7 @@ figure a {
 }
 
 @media (min-width: 800px) {
-  .demo { grid-template-columns: 340px 1fr; }
+  .demo { grid-template-columns: 340px minmax(0, 1fr); }
 }
 
 .demo video {
@@ -307,13 +322,13 @@ figure a {
 /* ---------- Components page: sidebar + content ---------- */
 .layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   padding-top: 1rem;
 }
 
 @media (min-width: 800px) {
-  .layout { grid-template-columns: 270px 1fr; }
+  .layout { grid-template-columns: 270px minmax(0, 1fr); }
 }
 
 .sidebar {
