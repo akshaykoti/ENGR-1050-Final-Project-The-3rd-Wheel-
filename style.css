@@ -227,6 +227,20 @@ pre:focus-visible {
   color: var(--muted);
 }
 
+/* Where the browser supports it, trim the space above each headline so its box starts
+   exactly at the top of the capital letters, whatever font is showing. Then the photo,
+   sidebar and video line up with the letters with no hand-tuned nudge. Other browsers
+   keep the estimate above (--cap-offset). */
+@supports (text-box: trim-start cap alphabetic) {
+  :root {
+    --cap-offset: 0px;
+  }
+
+  .headline {
+    text-box: trim-start cap alphabetic;
+  }
+}
+
 /* ---------- Home page hero ---------- */
 /* The title sits at the same height as the title on the other pages.
    The photo starts level with the tops of the title's capital letters.
@@ -267,7 +281,7 @@ pre:focus-visible {
 /* One row between two horizontal lines, with a vertical line between each name */
 .names {
   display: flex;           /* puts the names side by side */
-  flex-wrap: wrap;         /* wraps onto a new line on narrow screens */
+  flex-wrap: nowrap;       /* always one row; on medium screens a long name wraps inside its own box instead */
   list-style: none;
   margin: 0 0 1.75rem;
   padding: 0;
@@ -279,9 +293,9 @@ pre:focus-visible {
 }
 
 .names li {
-  flex: 1 1 0;             /* every name gets an equal share of the row, so they are evenly spaced */
-  padding: 0.85rem 1rem;
-  text-align: center;      /* each name sits in the middle of its share */
+  flex: 1 1 auto;          /* each name keeps the room its text needs, then the leftover space is split equally between them */
+  padding: 0.85rem 0.75rem; /* so the gap between one name and the next is the same everywhere */
+  text-align: center;      /* each name sits in the middle of its box, with the dividers halfway between names */
 }
 
 .names li + li {
@@ -492,9 +506,11 @@ figure a:focus-visible {
   background: #000;
 }
 
-@media (min-width: 800px) {
+/* Side by side only when the window is wide enough that the video isn't cropped much.
+   On medium windows the video stays under the text instead. */
+@media (min-width: 1024px) {
   .demo {
-    grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 380px);
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 380px);
     gap: 2.5rem;
     align-items: stretch;
   }
