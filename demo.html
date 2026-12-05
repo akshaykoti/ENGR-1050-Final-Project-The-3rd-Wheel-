@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -32,18 +32,15 @@
 
   <main class="page">
 
-    <h1 class="headline">
-      <strong>Final Demo</strong>
-      <span>The Radar in Action</span>
-    </h1>
-
-    <!-- Video on the left, text on the right (stacks on phones) -->
+    <!-- Title and text on the left, video on the right (the video drops under the text on phones) -->
     <div class="demo">
 
-      <!-- The video file lives in the media folder -->
-      <video src="media/final-demo.mp4" controls playsinline preload="metadata"></video>
+      <div class="demo-text">
+        <h1 class="headline">
+          <strong>Final Demo</strong>
+          <span>The Radar in Action</span>
+        </h1>
 
-      <div>
         <section class="card">
           <h2>How It Works</h2>
           <p>Our final project combines all three components into a functioning ultrasonic radar system. The Arduino controls the servo motor, which rotates the ultrasonic sensor across an approximately 180-degree range. As the sensor moves, it continuously measures the distances to nearby objects and sends the data to a computer. A Python program processes these measurements and displays them on a live radar interface, showing detected objects based on their distance and angle.</p>
@@ -54,6 +51,9 @@
           <p>The video shows the completed radar system scanning its surroundings and detecting objects placed at different positions. As objects are moved closer, farther away, or to different angles, the radar display updates to reflect their locations.</p>
         </section>
       </div>
+
+      <!-- The video file lives in the media folder -->
+      <video src="media/final-demo.mp4" controls playsinline preload="metadata"></video>
 
     </div>
 

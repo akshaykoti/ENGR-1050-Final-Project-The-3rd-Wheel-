@@ -39,6 +39,11 @@
 
   --nav-h: 72px;
   --wrap: 1200px;
+
+  /* Shared sizes, so every page starts at the same height and other things can line up with the title */
+  --headline-size: clamp(2.75rem, 7vw, 5.25rem);
+  --cap-offset: calc(var(--headline-size) * 0.2);   /* gap between the top of a headline's text box and the top of its capital letters */
+  --page-top: clamp(2rem, 5vw, 4rem);               /* space between the top bar and the top of every page's title */
 }
 
 /* ---------- Basic page setup ---------- */
@@ -126,6 +131,12 @@ pre:focus-visible {
   margin-inline: auto;
 }
 
+/* The same space under the top bar on all three pages */
+.page,
+.layout {
+  padding-top: var(--page-top);
+}
+
 /* ---------- Navigation bar (sticky) ---------- */
 .nav {
   position: sticky;
@@ -199,10 +210,10 @@ pre:focus-visible {
 
 /* ---------- Big page headline: bold first line, light second line ---------- */
 .headline {
-  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-size: var(--headline-size);
   letter-spacing: -0.035em;
   line-height: 1.04;
-  margin: clamp(1.5rem, 4vw, 3rem) 0 1.5rem;
+  margin: 0 0 1.5rem;
 }
 
 .headline strong {
@@ -217,20 +228,21 @@ pre:focus-visible {
 }
 
 /* ---------- Home page hero ---------- */
-/* Title and photo both start at the top of the hero (no gap above the title).
+/* The title sits at the same height as the title on the other pages.
+   The photo starts level with the tops of the title's capital letters.
    On wide screens the photo is stretched to the same height as the text column,
-   so its top lines up with the title and its bottom with the end of the paragraph. */
+   so its bottom lines up with the end of the paragraph. */
 .hero {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: start;
-  padding: clamp(1rem, 3vw, 2rem) 0 3.5rem;
+  padding: var(--cap-offset) 0 3.5rem;
 }
 
 .hero .headline {
-  /* pulls the top of the capital letters up to the top edge of the photo */
-  margin-top: -0.15em;
+  /* pulls the title up by the gap above its capital letters, so the capitals line up with the top edge of the photo */
+  margin-top: calc(var(--cap-offset) * -1);
 }
 
 .hero p:last-child {
@@ -267,11 +279,9 @@ pre:focus-visible {
 }
 
 .names li {
-  padding: 0.85rem 1.5rem;
-}
-
-.names li:first-child {
-  padding-left: 0;         /* the first name lines up with the headline */
+  flex: 1 1 0;             /* every name gets an equal share of the row, so they are evenly spaced */
+  padding: 0.85rem 1rem;
+  text-align: center;      /* each name sits in the middle of its share */
 }
 
 .names li + li {
@@ -285,7 +295,9 @@ pre:focus-visible {
   }
 
   .names li {
+    flex: none;            /* stacked rows size to their text */
     padding: 0.7rem 0;
+    text-align: left;
   }
 
   .names li + li {
@@ -451,18 +463,28 @@ figure a:focus-visible {
   .photo-row.natural.three figure { flex: 0 1 calc(33.333% - 0.67rem); } /* 3 across when there are only 3 */
 }
 
-/* ---------- Final demo: portrait video next to the text ---------- */
+/* ---------- Final demo: title and text on the left, video on the right ---------- */
+/* Think of one rectangle. The title and the two text cards fill the left side,
+   the video fills the right side, and both touch all four edges:
+   - the video's top lines up with the tops of the title's capital letters
+   - the video's bottom lines up with the bottom of the last card
+   - the video is stretched to the height of the left side, not the other way round */
 .demo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  grid-template-columns: 1fr;
-  align-items: center;       /* text cards sit in the middle of the video's height */
+  padding-top: var(--cap-offset);
 }
 
-@media (min-width: 800px) {
-  .demo { grid-template-columns: 340px minmax(0, 760px); justify-content: center; gap: 2.5rem; }
+.demo .headline {
+  margin-top: calc(var(--cap-offset) * -1);   /* same trick as the home page title */
 }
 
+.demo-text > :last-child {
+  margin-bottom: 0;          /* so the video ends exactly where the last card ends */
+}
+
+/* Phones: everything stacks, and the video sits under the text at its normal size */
 .demo video {
   width: 100%;
   max-width: 340px;
@@ -470,12 +492,28 @@ figure a:focus-visible {
   background: #000;
 }
 
+@media (min-width: 800px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 380px);
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+
+  .page .demo > video {
+    contain: size;          /* the video no longer sets the row height, the text does */
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 26rem;
+    object-fit: cover;
+  }
+}
+
 /* ---------- Components page: sidebar + content ---------- */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  padding-top: 1rem;
 }
 
 @media (min-width: 800px) {
@@ -493,6 +531,7 @@ figure a:focus-visible {
 
 @media (min-width: 800px) {
   .sidebar {
+    margin-top: var(--cap-offset);   /* top edge level with the tops of the title's capital letters */
     position: sticky;      /* sidebar follows you as you scroll */
     top: calc(var(--nav-h) + 1.25rem);
     max-height: calc(100vh - var(--nav-h) - 2.5rem);
