@@ -58,61 +58,43 @@
 
     <!-- ============ DATA FLOW: how the parts pass information to each other ============ -->
     <section class="flow" aria-label="How the parts pass information to each other">
-      <div class="flow-sources">
-        <div class="node">
-          <span class="node-title">HC-SR04 sensor</span>
-          <span class="node-sub">Measures the distance</span>
-        </div>
-        <div class="node">
-          <span class="node-title">SG90 servo motor</span>
-          <span class="node-sub">Turns the sensor about 180 degrees</span>
-        </div>
+
+      <div class="flow-card flow-sensor">
+        <span class="flow-title">HC-SR04 sensor</span>
+        <span class="flow-text">Measures how far away an object is and sends the distance to the Arduino.</span>
       </div>
 
-      <svg class="wires" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 25 C32 25, 32 50, 64 50"/>
-        <path d="M0 75 C32 75, 32 50, 64 50"/>
-      </svg>
-
-      <div class="node">
-        <span class="node-title">Arduino Uno</span>
-        <span class="node-sub">Controls the servo and sends the data to the computer over USB</span>
+      <div class="flow-card flow-servo">
+        <span class="flow-title">SG90 servo motor</span>
+        <span class="flow-text">Turns the sensor about 180 degrees, as told by the Arduino.</span>
       </div>
 
-      <svg class="wires" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 50 L64 50"/>
-      </svg>
-
-      <div class="record">
-        <div class="record-head">
-          <div>
-            <span class="record-title">Radar display</span>
-            <span class="record-sub">Python program, live on the laptop</span>
-          </div>
-          <span class="record-tag">Demo frame</span>
-        </div>
-        <div class="record-row">
-          <div>
-            <span class="record-title">Angle</span>
-            <span class="record-sub">Where the sensor points</span>
-          </div>
-          <span class="record-value">129 degrees</span>
-        </div>
-        <div class="record-row">
-          <div>
-            <span class="record-title">Distance</span>
-            <span class="record-sub">How far the object is</span>
-          </div>
-          <span class="record-value">15 cm</span>
-        </div>
-        <div class="record-row">
-          <div>
-            <span class="record-title">Message</span>
-            <span class="record-sub">Sent by the Arduino</span>
-          </div>
-          <span class="record-value">129,15.</span>
-        </div>
+      <div class="flow-card flow-arduino">
+        <span class="flow-title">Arduino Uno</span>
+        <span class="flow-text">Reads the sensor, controls the servo, and sends each reading to the laptop over USB.</span>
       </div>
+
+      <div class="flow-card flow-python">
+        <span class="flow-title">Python radar display</span>
+        <span class="flow-text">Reads each angle and distance on the laptop and draws it live on the radar.</span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-1" aria-hidden="true">
+        <span class="flow-label">distance</span>
+        <span class="flow-line"></span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-2 flow-arrow-left" aria-hidden="true">
+        <span class="flow-label">angle</span>
+        <span class="flow-line"></span>
+      </div>
+
+      <div class="flow-arrow flow-arrow-3" aria-hidden="true">
+        <span class="flow-label">angle, distance</span>
+        <span class="flow-line"></span>
+        <span class="flow-label flow-label-sub">over USB</span>
+      </div>
+
     </section>
 
     <!-- ============ PROJECT OVERVIEW (two bullets) ============ -->

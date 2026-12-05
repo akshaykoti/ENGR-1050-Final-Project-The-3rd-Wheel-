@@ -217,33 +217,81 @@ pre:focus-visible {
 }
 
 /* ---------- Home page hero ---------- */
+/* Title and photo both start at the top of the hero (no gap above the title).
+   On wide screens the photo is stretched to the same height as the text column,
+   so its top lines up with the title and its bottom with the end of the paragraph. */
 .hero {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
-  align-items: end;
-  padding: clamp(1rem, 4vw, 3rem) 0 3.5rem;
+  align-items: start;
+  padding: clamp(1rem, 3vw, 2rem) 0 3.5rem;
 }
 
 .hero .headline {
-  margin-top: 0;
+  /* pulls the top of the capital letters up to the top edge of the photo */
+  margin-top: -0.15em;
+}
+
+.hero p:last-child {
+  margin-bottom: 0;          /* so the photo ends exactly where the paragraph ends */
 }
 
 @media (min-width: 800px) {
-  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; }
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; align-items: stretch; }
+
+  .page .hero > img {
+    contain: size;          /* the photo no longer sets the row height, the text does */
+    aspect-ratio: auto;     /* ignore the width/height attributes when sizing the row */
+    width: 100%;
+    height: 100%;
+    min-height: 26rem;
+    margin-bottom: 0;
+    object-fit: cover;
+  }
 }
 
 /* ---------- Team names under the project name ---------- */
+/* One row between two horizontal lines, with a vertical line between each name */
 .names {
   display: flex;           /* puts the names side by side */
   flex-wrap: wrap;         /* wraps onto a new line on narrow screens */
-  gap: 0.25rem 1.75rem;
   list-style: none;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.75rem;
   padding: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--ink);
+}
+
+.names li {
+  padding: 0.85rem 1.5rem;
+}
+
+.names li:first-child {
+  padding-left: 0;         /* the first name lines up with the headline */
+}
+
+.names li + li {
+  border-left: 1px solid var(--line-strong);
+}
+
+/* On phones the names stack, so the dividers turn horizontal */
+@media (max-width: 599px) {
+  .names {
+    flex-direction: column;
+  }
+
+  .names li {
+    padding: 0.7rem 0;
+  }
+
+  .names li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
 }
 
 /* ---------- Panel (used for the two summary bullets and the demo text) ---------- */
@@ -618,142 +666,116 @@ code {
 }
 
 /* ---------- Data flow (overview page) ---------- */
-/* Source parts on the left feed into the Arduino, which feeds the radar display.
-   Wires converge on the next box, like the source cards feeding the record on the dark panels. */
+/* Four equal-weight boxes and three labelled arrows:
+   sensor -> Arduino, Arduino -> servo, Arduino -> Python.
+   Each box says in plain words what it does, so the arrows only add direction. */
 .flow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1.2fr);
-  align-items: center;
-  margin: 0 0 2.5rem;
+  grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr) 9.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.25rem 0;
+  margin: 0 0 3rem;
 }
 
-.flow-sources {
-  display: grid;
-  grid-template-rows: 1fr 1fr;     /* each source sits at the centre of its half, so the wires meet them */
-  gap: 1rem;
-}
-
-.node {
-  align-self: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-small);
-  padding: 0.8rem 1rem;
-}
-
-.node-title,
-.node-sub {
-  display: block;
-}
-
-.node-title {
-  font-size: 0.98rem;
-  font-weight: 550;
-  color: var(--ink);
-}
-
-.node-sub {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--dim);
-}
-
-.wires {
-  align-self: stretch;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.wires path {
-  fill: none;
-  stroke: var(--steel-deep);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;   /* keeps the line thin however wide the gap is */
-}
-
-.record {
+.flow-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.25rem 1.5rem;
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-box);
-  overflow: hidden;
 }
 
-.record-head,
-.record-row,
-.record-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1.1rem;
-}
-
-.record-head {
-  align-items: flex-start;
-}
-
-.record-row,
-.record-foot {
-  border-top: 1px solid var(--line);
-}
-
-.record-title {
-  display: block;
-  font-size: 1.05rem;
+.flow-title {
+  font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.record-sub {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--dim);
+.flow-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #c3cad3;                  /* 11:1 on the panel, brighter than normal body text */
 }
 
-.record-tag {
-  flex: none;
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
+/* Where each box and arrow sits on the grid */
+.flow-sensor  { grid-column: 1; grid-row: 1; }
+.flow-servo   { grid-column: 1; grid-row: 2; }
+.flow-arduino { grid-column: 3; grid-row: 1 / 3; border-color: var(--steel-deep); }
+.flow-python  { grid-column: 5; grid-row: 1 / 3; }
+
+.flow-arrow-1 { grid-column: 2; grid-row: 1; }
+.flow-arrow-2 { grid-column: 2; grid-row: 2; }
+.flow-arrow-3 { grid-column: 4; grid-row: 1 / 3; }
+
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.6rem;
 }
 
-.record-value {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+.flow-label {
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.3;
   color: var(--steel);
-  font-variant-numeric: tabular-nums;
 }
 
-.record-foot {
-  font-size: 0.92rem;
+.flow-label-sub {
   color: var(--muted);
+  font-weight: 400;
 }
 
-/* On narrow screens the flow stacks, and each wire becomes a short vertical line */
-@media (max-width: 799px) {
+/* The arrow itself: a line with a head, drawn in CSS */
+.flow-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--steel-deep);
+}
+
+.flow-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--steel-deep);
+  border-right: 2px solid var(--steel-deep);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* The arrow that points back toward the servo */
+.flow-arrow-left .flow-line::after {
+  right: auto;
+  left: 0;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+/* On narrow screens the boxes stack in a single column and the arrows go away,
+   because each box already says where its information goes. */
+@media (max-width: 899px) {
   .flow {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .flow-sources {
     grid-template-rows: none;
+    gap: 1rem;
   }
 
-  .wires {
-    width: 2px;
-    height: 28px;
-    margin-inline: auto;
-    background: var(--steel-deep);
+  .flow-sensor, .flow-servo, .flow-arduino, .flow-python {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .wires path {
+  .flow-arrow {
     display: none;
   }
 }
