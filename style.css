@@ -2,25 +2,48 @@
    The Third Wheel: shared stylesheet
    Every page links to this one file, so change colours
    and fonts here and the whole site updates.
-   Look: minimal black and white, a light rounded card
-   floating on a dark striped background.
+
+   Look: a pale card floating over deep sonar water.
+   The colours come from the project itself: the green of
+   the radar sweep, the dark of the display, and the blue-grey
+   of the board. Green is used sparingly, only to mark where
+   you are and what you can click.
    ===================================================== */
 
-/* ---------- Colours and sizes, defined once ---------- */
+/* ---------- Colours, type and sizes, defined once ---------- */
 :root {
-  --card: #f4f4f4;      /* the big light card */
-  --surface: #ffffff;   /* boxes inside the card */
-  --ink: #1a1a1a;       /* main text */
-  --muted: #6b6b6b;     /* secondary text */
-  --line: #e0e0e0;      /* thin borders */
-  --hover: #e9e9e9;     /* hover background */
+  --water: #0d2427;       /* page background, deep sonar water */
+  --water-2: #14383b;     /* lighter water toward the bottom */
+  --card: #eef3f1;        /* the big light card */
+  --surface: #ffffff;     /* boxes inside the card */
+  --ink: #12201f;         /* main text */
+  --muted: #4a5c59;       /* secondary text (6.3:1 on the card) */
+  --line: #d3dedb;        /* thin borders and dividers */
+  --hover: #e1ebe8;       /* hover background */
+  --sweep: #1f9b57;       /* radar green for strokes: active tab, markers */
+  --sweep-ink: #14683c;   /* darker green for text and focus (6:1 on white) */
+  --code-bg: #0f2326;     /* code blocks, same family as the page background */
+  --code-ink: #dbe8e4;
 
-  --radius: 18px;
+  /* Corner radii step down as boxes nest: shell > box > photo > code */
+  --r-shell: 28px;
+  --r-box: 20px;
+  --r-photo: 14px;
+  --r-small: 8px;
 
-  /* Segoe UI Variable Display is built into Windows 11.
-     Other devices fall back to the next font in the list. */
-  --font: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI",
+  /* Layered shadows for photos, so they sit on the card without a border */
+  --lift: 0 1px 1px rgba(0, 0, 0, 0.05),
+          0 6px 12px -4px rgba(0, 0, 0, 0.10),
+          0 18px 32px -14px rgba(0, 0, 0, 0.18);
+
+  /* Headings use Bricolage Grotesque, text uses Hanken Grotesk.
+     Both load from Google Fonts in each page's <head>. If they don't
+     load, the browser falls back to the next font in the list. */
+  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI",
+                  system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font: "Hanken Grotesk", "Segoe UI Variable", "Segoe UI",
           system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 }
 
 /* ---------- Basic page setup ---------- */
@@ -31,9 +54,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Dark striped background behind the card */
+/* Deep water behind the card, with faint range rings rising from the bottom */
 body {
   margin: 0;
   min-height: 100vh;
@@ -41,41 +65,70 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background:
-    /* thin vertical stripes */
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 46px),
-    /* dark at the top fading to soft blue-grey at the bottom */
-    linear-gradient(to bottom, #151515 0%, #1c1c1e 45%, #5b6088 100%);
+    repeating-radial-gradient(circle at 50% 112%, transparent 0 150px, rgba(255, 255, 255, 0.055) 150px 152px),
+    linear-gradient(to bottom, var(--water) 0%, var(--water-2) 100%);
   background-attachment: fixed;
 }
 
-h1, h2, h3 {
-  margin: 0 0 0.75rem;
-  line-height: 1.1;
+::selection {
+  background: #bfe6d0;
+  color: var(--ink);
 }
 
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
-h3 { font-size: 1.2rem; font-weight: 600; }
+h1, h2, h3, h4 {
+  margin: 0 0 0.75rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 
-p { margin: 0 0 1rem; max-width: 65ch; }
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
 
-a { color: var(--ink); }
+h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ink);
+}
 
 /* Visible outline when tabbing with the keyboard */
 a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--ink);
+summary:focus-visible,
+pre:focus-visible {
+  outline: 3px solid var(--sweep-ink);
   outline-offset: 3px;
 }
 
 /* ---------- The big rounded card that holds everything ---------- */
+/* Faint range rings sit in the top-right corner behind the headline photo
+   and fade out well before the content below. */
 .shell {
   width: min(1400px, calc(100% - 2rem));
   margin: 2rem auto;
   padding: 0 clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
-  background: var(--card);
-  border: 3px solid #ffffff;
-  border-radius: 28px;
+  background:
+    linear-gradient(to bottom, rgba(238, 243, 241, 0) 0, var(--card) 680px),
+    repeating-radial-gradient(circle at 92% 0, transparent 0 86px, rgba(20, 104, 60, 0.13) 86px 87px),
+    var(--card);
+  border-radius: var(--r-shell);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4),
+              0 40px 90px -30px rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- Navigation bar ---------- */
@@ -84,16 +137,19 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;       /* on narrow screens the tabs drop below the name */
-  gap: 0.75rem 2.5rem;
-  padding: 1.5rem 0;
+  gap: 0.25rem 2.5rem;
+  padding: 1.25rem 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-height: 44px;
+  font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -112,13 +168,16 @@ summary:focus-visible {
 }
 
 .nav-links a {
-  display: block;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  min-height: 44px;                    /* comfortable tap target */
+  border-bottom: 3px solid transparent;
   color: var(--muted);
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.15s, border-color 0.15s;
+  transition-property: color, border-color;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
 }
 
 .nav-links a:hover {
@@ -126,29 +185,31 @@ summary:focus-visible {
   border-color: var(--line);
 }
 
-/* The page you are currently on: dark text with a dark underline */
+/* The page you are currently on: dark text with a green underline */
 .nav-links a[aria-current="page"] {
   color: var(--ink);
-  font-weight: 600;
-  border-color: var(--ink);
+  font-weight: 650;
+  border-color: var(--sweep);
 }
 
 /* ---------- Big page headline: bold first line, light second line ---------- */
 .headline {
+  font-family: var(--font-display);
   font-size: clamp(2.75rem, 8vw, 5.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1;
   margin-bottom: 1.5rem;
 }
 
 .headline strong {
   display: block;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .headline span {
   display: block;
   font-weight: 300;
+  letter-spacing: -0.03em;
 }
 
 /* ---------- Home page hero ---------- */
@@ -180,7 +241,8 @@ summary:focus-visible {
 /* ---------- White card (used for the two summary bullets and the demo text) ---------- */
 .card {
   background: var(--surface);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: var(--r-box);
   padding: 1.5rem 1.75rem;
   margin-bottom: 1rem;
 }
@@ -201,7 +263,13 @@ summary:focus-visible {
 
 .bullets li {
   margin-bottom: 0.9rem;
+  padding-left: 0.25rem;
   max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.bullets li::marker {
+  color: var(--sweep);
 }
 
 .bullets li:last-child {
@@ -209,27 +277,36 @@ summary:focus-visible {
 }
 
 /* ---------- Image / video placeholder ---------- */
-/* Delete these boxes once you add real photos */
 .placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 300px;
   margin: 0 0 1.5rem;
-  border: 2px dashed #cfcfcf;
-  border-radius: var(--radius);
+  border: 2px dashed #bccac6;
+  border-radius: var(--r-photo);
   color: var(--muted);
   text-align: center;
   padding: 1rem;
 }
 
-/* Real photos and videos use this so they fit the page width */
+/* ---------- Photos and videos ---------- */
+/* One outline, one shadow, one radius, so every picture on the site matches.
+   The outline is pure black at 10%, so it reads as depth, not a coloured edge. */
 .page img,
-.page video {
+.page video,
+figure img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: var(--r-photo);
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+  box-shadow: var(--lift);
+}
+
+.page img,
+.page video {
   margin-bottom: 1.5rem;
 }
 
@@ -244,7 +321,7 @@ figure img {
   width: 100%;
   aspect-ratio: 4 / 3;      /* every component photo gets the same shape */
   object-fit: cover;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 figcaption {
@@ -255,6 +332,8 @@ figcaption {
   text-align: center;
   color: var(--muted);
   font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 /* Photo rows are centered in the card. If a row has fewer photos than
@@ -263,7 +342,7 @@ figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.25rem 1rem;
 }
 
 /* Normal photos: one per line on phones, two across on wider screens */
@@ -301,6 +380,12 @@ figcaption {
 
 figure a {
   display: block;
+  border-radius: var(--r-photo);
+  cursor: zoom-in;           /* these open the full-size frame */
+}
+
+figure a:focus-visible {
+  outline-offset: 4px;
 }
 
 @media (min-width: 800px) {
@@ -323,6 +408,7 @@ figure a {
 .demo video {
   width: 100%;
   max-width: 340px;
+  margin-bottom: 0;
   background: #000;
 }
 
@@ -338,9 +424,11 @@ figure a {
   .layout { grid-template-columns: 270px minmax(0, 1fr); }
 }
 
+/* Sidebar radius = summary radius + sidebar padding, so the corners nest evenly */
 .sidebar {
   background: var(--surface);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r-small) + 12px);
   padding: 0.75rem;
   align-self: start;
 }
@@ -349,10 +437,14 @@ figure a {
   .sidebar {
     position: sticky;      /* sidebar follows you as you scroll */
     top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;      /* stays reachable when every dropdown is open */
   }
 }
 
 .sidebar-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
   font-weight: 700;
   padding: 0.5rem 0.75rem;
   margin: 0;
@@ -366,12 +458,14 @@ figure a {
 .sidebar summary {
   cursor: pointer;
   list-style: none;      /* hides the default triangle */
-  padding: 0.7rem 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
   font-weight: 600;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 8px;
+  border-radius: var(--r-small);
+  transition: background-color 0.15s ease-out;
 }
 
 .sidebar summary::-webkit-details-marker {
@@ -385,31 +479,39 @@ figure a {
 /* Little arrow that flips when the dropdown is open */
 .sidebar summary::after {
   content: "";
+  flex: none;
   width: 0.55rem;
   height: 0.55rem;
+  margin-top: -0.2rem;   /* the rotated box looks low, so nudge it up to centre it */
   border-right: 2px solid var(--muted);
   border-bottom: 2px solid var(--muted);
   transform: rotate(45deg);
-  transition: transform 0.2s;
+  transition: transform 0.2s ease-out;
 }
 
 .sidebar details[open] summary::after {
   transform: rotate(-135deg);
+  margin-top: 0.2rem;
 }
 
 .sidebar ul {
   list-style: none;
   margin: 0 0 0.5rem 0.75rem;
   padding: 0 0 0 0.75rem;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--sweep);
 }
 
 .sidebar ul a {
-  display: block;
-  padding: 0.3rem 0.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.6rem;
   color: var(--muted);
   text-decoration: none;
   border-radius: 6px;
+  transition-property: color, background-color;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
 }
 
 .sidebar ul a:hover {
@@ -420,42 +522,87 @@ figure a {
 /* ---------- Component cards ---------- */
 .component {
   background: var(--surface);
-  border-radius: var(--radius);
-  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-box);
+  padding: clamp(1.25rem, 3vw, 2rem);
   margin-bottom: 1.5rem;
+}
+
+/* A thin rule under each component's name separates it from its sections */
+.component h2 {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .component h3 {
   margin-top: 1.75rem;
+  scroll-margin-top: 1.5rem;
 }
 
 /* ---------- Code blocks ---------- */
 .component h4 {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 650;
   margin: 1.75rem 0 0.4rem;
 }
 
 pre {
   margin: 0 0 1rem;
   padding: 1rem 1.25rem;
-  background: #1a1a1a;
-  color: #f1f1f1;
+  background: var(--code-bg);
+  color: var(--code-ink);
   border-radius: 12px;
   overflow-x: auto;          /* long lines scroll sideways inside the box */
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 4;
 }
 
 code {
-  font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
 }
 
 /* The "show full code" dropdown inside the page (not the sidebar) */
 .fullcode summary {
   cursor: pointer;
-  font-weight: 600;
-  padding: 0.5rem 0 0.75rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 650;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: background-color 0.15s ease-out;
+}
+
+.fullcode summary::-webkit-details-marker {
+  display: none;
+}
+
+.fullcode summary:hover {
+  background: var(--hover);
+}
+
+.fullcode summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.2rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease-out;
+}
+
+.fullcode[open] summary::after {
+  transform: rotate(-135deg);
+  margin-top: 0.2rem;
 }
 
 /* ---------- Footer ---------- */
@@ -466,4 +613,33 @@ code {
   padding-top: 1.5rem;
   margin-top: 2rem;
   font-size: 0.95rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 599px) {
+  .shell {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+  }
+
+  .nav-links {
+    gap: 1.25rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+/* ---------- Respect people who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
